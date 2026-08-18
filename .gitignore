@@ -16,9 +16,6 @@ dist-ssr
 .nitro
 *.local
 
-# Vercel
-.vercel/
-
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
@@ -37,3 +34,6 @@ dist-ssr
 # Local env (contains secrets)
 .env
 .env.*.local
+
+# Vercel
+.vercel
