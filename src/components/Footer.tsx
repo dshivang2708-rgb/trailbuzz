@@ -16,7 +16,7 @@ export function Footer() {
             trekking experiences for the discerning explorer.
           </p>
           <div className="mt-4 flex gap-3">
-            <a href="#" className="rounded-full bg-white/10 p-2 hover:bg-primary"><Instagram size={18} /></a>
+            <a href="https://www.instagram.com/trailbuzz.in?igsi=MWFkdHU2M2Q1dmdweA==" className="rounded-full bg-white/10 p-2 hover:bg-primary"><Instagram size={18} /></a>
             <a href="#" className="rounded-full bg-white/10 p-2 hover:bg-primary"><Facebook size={18} /></a>
           </div>
         </div>
