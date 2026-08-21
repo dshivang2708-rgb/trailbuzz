@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import {
   LayoutDashboard,
@@ -8,6 +8,8 @@ import {
   Inbox,
   LogOut,
   ExternalLink,
+  Menu,
+  X,
 } from "lucide-react";
 import { clearAdminToken } from "@/lib/admin-client";
 import { BRAND } from "@/lib/constants";
@@ -23,72 +25,137 @@ const nav = [
 export function AdminShell({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Close the mobile drawer whenever the route changes.
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  // Prevent background scroll while the mobile drawer is open.
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }
+  }, [mobileOpen]);
 
   function logout() {
     clearAdminToken();
     navigate({ to: "/admin/login" });
   }
 
-  return (
-    <div className="flex min-h-screen bg-muted/30">
-      <aside className="sticky top-0 flex h-screen w-60 flex-col border-r bg-card">
-        <div className="flex items-center gap-2 px-6 py-5">
+  const sidebarContent = (
+    <>
+      <div className="flex items-center justify-between gap-2 px-6 py-5">
+        <div className="flex items-center gap-2">
           <span className="text-2xl font-black tracking-tight text-primary">TB</span>
           <span className="text-sm font-semibold text-muted-foreground">Admin</span>
         </div>
-        <nav className="flex-1 space-y-1 px-3">
-          {nav.map((item) => {
-            const active = item.exact
-              ? pathname === item.to
-              : pathname.startsWith(item.to);
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
-              >
-                <item.icon size={18} />
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="space-y-1 border-t p-3">
-          <a
-            href="/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-          >
-            <ExternalLink size={18} /> View Site
-          </a>
-          <button
-            onClick={logout}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-destructive hover:bg-destructive/10"
-          >
-            <LogOut size={18} /> Logout
-          </button>
-        </div>
+        <button
+          onClick={() => setMobileOpen(false)}
+          className="rounded-lg p-2 text-muted-foreground hover:bg-muted md:hidden"
+          aria-label="Close menu"
+        >
+          <X size={20} />
+        </button>
+      </div>
+      <nav className="flex-1 space-y-1 px-3">
+        {nav.map((item) => {
+          const active = item.exact
+            ? pathname === item.to
+            : pathname.startsWith(item.to);
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => setMobileOpen(false)}
+              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                active
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <item.icon size={18} />
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
+      <div className="space-y-1 border-t p-3">
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          <ExternalLink size={18} /> View Site
+        </a>
+        <button
+          onClick={logout}
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-destructive hover:bg-destructive/10"
+        >
+          <LogOut size={18} /> Logout
+        </button>
+      </div>
+    </>
+  );
+
+  return (
+    <div className="flex min-h-screen bg-muted/30">
+      {/* Desktop sidebar */}
+      <aside className="sticky top-0 hidden h-screen w-60 flex-shrink-0 flex-col border-r bg-card md:flex">
+        {sidebarContent}
       </aside>
-      <main className="flex-1 overflow-x-hidden">
-        <div className="mx-auto max-w-6xl px-8 py-8">{children}</div>
-      </main>
+
+      {/* Mobile drawer + backdrop */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/40 md:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex h-screen w-64 max-w-[80vw] flex-col border-r bg-card transition-transform duration-200 ease-in-out md:hidden ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {sidebarContent}
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Mobile top bar */}
+        <div className="sticky top-0 z-30 flex items-center gap-3 border-b bg-card px-4 py-3 md:hidden">
+          <button
+            onClick={() => setMobileOpen(true)}
+            className="rounded-lg p-2 text-muted-foreground hover:bg-muted"
+            aria-label="Open menu"
+          >
+            <Menu size={22} />
+          </button>
+          <span className="text-lg font-black tracking-tight text-primary">TB</span>
+          <span className="text-sm font-semibold text-muted-foreground">Admin</span>
+        </div>
+
+        <main className="flex-1 overflow-x-hidden">
+          <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
+        </main>
+      </div>
     </div>
   );
 }
 
 export function AdminHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <div className="mb-8 flex items-end justify-between gap-4">
+    <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
       <div>
-        <h1 className="text-2xl font-bold">{title}</h1>
+        <h1 className="text-xl font-bold sm:text-2xl">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
       </div>
-      {action}
+      {action && <div className="sm:flex-shrink-0">{action}</div>}
     </div>
   );
 }

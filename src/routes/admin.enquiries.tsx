@@ -77,12 +77,12 @@ function Enquiries() {
         }
       />
 
-      <div className="mb-4 flex gap-2">
+      <div className="mb-4 flex flex-wrap gap-2">
         {["All", ...ENQUIRY_STATUSES].map((s) => (
           <button
             key={s}
             onClick={() => setFilter(s)}
-            className={`rounded-full px-3 py-1 text-sm capitalize ${
+            className={`shrink-0 rounded-full px-3 py-1 text-sm capitalize ${
               filter === s ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
             }`}
           >
