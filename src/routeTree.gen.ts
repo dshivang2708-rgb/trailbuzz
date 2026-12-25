@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
@@ -21,11 +22,17 @@ import { Route as PackagesSlugRouteImport } from './routes/packages.$slug'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as AdminPackagesRouteImport } from './routes/admin.packages'
+import { Route as AdminMarketingRouteImport } from './routes/admin.marketing'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminEnquiriesRouteImport } from './routes/admin.enquiries'
 import { Route as AdminDestinationsRouteImport } from './routes/admin.destinations'
 import { Route as AdminBlogsRouteImport } from './routes/admin.blogs'
 
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -86,6 +93,11 @@ const AdminPackagesRoute = AdminPackagesRouteImport.update({
   path: '/packages',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminMarketingRoute = AdminMarketingRouteImport.update({
+  id: '/marketing',
+  path: '/marketing',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -112,10 +124,12 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
   '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
@@ -129,10 +143,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
   '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
@@ -148,10 +164,12 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
   '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
@@ -168,10 +186,12 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/unsubscribe'
     | '/admin/blogs'
     | '/admin/destinations'
     | '/admin/enquiries'
     | '/admin/login'
+    | '/admin/marketing'
     | '/admin/packages'
     | '/blogs/$slug'
     | '/destinations/$slug'
@@ -185,10 +205,12 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/unsubscribe'
     | '/admin/blogs'
     | '/admin/destinations'
     | '/admin/enquiries'
     | '/admin/login'
+    | '/admin/marketing'
     | '/admin/packages'
     | '/blogs/$slug'
     | '/destinations/$slug'
@@ -203,10 +225,12 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/unsubscribe'
     | '/admin/blogs'
     | '/admin/destinations'
     | '/admin/enquiries'
     | '/admin/login'
+    | '/admin/marketing'
     | '/admin/packages'
     | '/blogs/$slug'
     | '/destinations/$slug'
@@ -222,6 +246,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   PackagesSlugRoute: typeof PackagesSlugRoute
@@ -232,6 +257,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -316,6 +348,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPackagesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/marketing': {
+      id: '/admin/marketing'
+      path: '/marketing'
+      fullPath: '/admin/marketing'
+      preLoaderRoute: typeof AdminMarketingRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/login'
@@ -352,6 +391,7 @@ interface AdminRouteChildren {
   AdminDestinationsRoute: typeof AdminDestinationsRoute
   AdminEnquiriesRoute: typeof AdminEnquiriesRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  AdminMarketingRoute: typeof AdminMarketingRoute
   AdminPackagesRoute: typeof AdminPackagesRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -361,6 +401,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminDestinationsRoute: AdminDestinationsRoute,
   AdminEnquiriesRoute: AdminEnquiriesRoute,
   AdminLoginRoute: AdminLoginRoute,
+  AdminMarketingRoute: AdminMarketingRoute,
   AdminPackagesRoute: AdminPackagesRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
@@ -372,6 +413,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
   BlogsSlugRoute: BlogsSlugRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   PackagesSlugRoute: PackagesSlugRoute,

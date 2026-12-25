@@ -6,6 +6,7 @@ import {
   MapPin,
   FileText,
   Inbox,
+  Mail,
   LogOut,
   ExternalLink,
   Menu,
@@ -20,6 +21,7 @@ const nav = [
   { to: "/admin/destinations", label: "Destinations", icon: MapPin },
   { to: "/admin/blogs", label: "Blogs", icon: FileText },
   { to: "/admin/enquiries", label: "Enquiries", icon: Inbox },
+  { to: "/admin/marketing", label: "Email Marketing", icon: Mail },
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {
