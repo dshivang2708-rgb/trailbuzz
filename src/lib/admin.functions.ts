@@ -5,6 +5,21 @@ import {
   verifyAdminToken,
   assertAdmin,
 } from "./admin-auth.server";
+import { buildKpis, type KpiEnquiry, type KpiVisit } from "./kpis";
+
+// Supabase returns at most 1000 rows per request, so read in pages.
+async function allRows<T>(
+  page: (from: number, to: number) => PromiseLike<{ data: unknown; error: { message: string } | null }>,
+) {
+  const out: T[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await page(from, from + 999);
+    if (error) throw new Error(error.message);
+    const rows = (data ?? []) as T[];
+    out.push(...rows);
+    if (rows.length < 1000) return out;
+  }
+}
 
 async function admin() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -143,6 +158,7 @@ export const adminAnalytics = createServerFn({ method: "POST" })
     const sb = await admin();
 
     const since30 = new Date(Date.now() - 30 * 864e5).toISOString();
+    const since60 = new Date(Date.now() - 60 * 864e5).toISOString();
     const since7 = new Date(Date.now() - 7 * 864e5).toISOString();
     const startToday = new Date();
     startToday.setHours(0, 0, 0, 0);
@@ -151,8 +167,21 @@ export const adminAnalytics = createServerFn({ method: "POST" })
       sb.from("packages").select("id", { count: "exact", head: true }),
       sb.from("destinations").select("id", { count: "exact", head: true }),
       sb.from("blogs").select("id", { count: "exact", head: true }),
-      sb.from("enquiries").select("id, source, status, created_at, name, package_name"),
-      sb.from("page_visits").select("visited_at").gte("visited_at", since30),
+      allRows<KpiEnquiry & { source: string | null }>((a, b) =>
+        sb
+          .from("enquiries")
+          .select("source, status, created_at, package_name, num_travelers")
+          .order("id")
+          .range(a, b),
+      ),
+      allRows<KpiVisit>((a, b) =>
+        sb
+          .from("page_visits")
+          .select("visited_at, session_id, page")
+          .gte("visited_at", since60)
+          .order("id")
+          .range(a, b),
+      ),
       sb
         .from("enquiries")
         .select("id, name, package_name, status, created_at")
@@ -160,8 +189,8 @@ export const adminAnalytics = createServerFn({ method: "POST" })
         .limit(5),
     ]);
 
-    const enquiries = enq.data ?? [];
-    const visitRows = visits.data ?? [];
+    const enquiries = enq;
+    const visitRows = visits.filter((v) => (v.visited_at as string) >= since30);
 
     const visitsByDay: Record<string, number> = {};
     for (let i = 29; i >= 0; i--) {
@@ -202,6 +231,7 @@ export const adminAnalytics = createServerFn({ method: "POST" })
     ).length;
 
     return {
+      kpis: buildKpis(enquiries, visits),
       stats: {
         totalEnquiries: enquiries.length,
         newToday,

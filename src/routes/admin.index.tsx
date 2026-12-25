@@ -17,6 +17,7 @@ import {
 } from "recharts";
 import { Inbox, Package, FileText, MapPin, Eye, TrendingUp } from "lucide-react";
 import { AdminShell, AdminHeader } from "@/components/AdminShell";
+import { AdminKpis } from "@/components/AdminKpis";
 import { useRequireAdmin, getAdminToken } from "@/lib/admin-client";
 import { adminAnalytics } from "@/lib/admin.functions";
 import { formatDate } from "@/lib/format";
@@ -64,6 +65,8 @@ function Dashboard() {
           </div>
         ))}
       </div>
+
+      {data?.kpis && <AdminKpis k={data.kpis} />}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="rounded-2xl border bg-card p-5 lg:col-span-2">
