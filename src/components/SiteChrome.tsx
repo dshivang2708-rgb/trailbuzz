@@ -3,6 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { PushPrompt } from "./PushPrompt";
 import { trackPageVisit } from "@/lib/public-data";
 
 export function SiteChrome({ children }: { children: ReactNode }) {
@@ -21,6 +22,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       <main className="min-h-screen">{children}</main>
       <Footer />
       <WhatsAppButton />
+      <PushPrompt />
     </>
   );
 }
