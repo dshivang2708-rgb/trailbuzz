@@ -22,6 +22,7 @@ import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminMarketingRouteImport } from './routes/admin.marketing'
 import { Route as AdminPackagesRouteImport } from './routes/admin.packages'
 import { Route as AdminPushRouteImport } from './routes/admin.push'
+import { Route as AdminWhatsappRouteImport } from './routes/admin.whatsapp'
 import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
@@ -94,6 +95,11 @@ const AdminPushRoute = AdminPushRouteImport.update({
   path: '/push',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminWhatsappRoute = AdminWhatsappRouteImport.update({
+  id: '/whatsapp',
+  path: '/whatsapp',
+  getParentRoute: () => AdminRoute,
+} as any)
 const BlogsIndexRoute = BlogsIndexRouteImport.update({
   id: '/blogs/',
   path: '/blogs/',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/push': typeof AdminPushRoute
+  '/admin/whatsapp': typeof AdminWhatsappRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/packages/$slug': typeof PackagesSlugRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/push': typeof AdminPushRoute
+  '/admin/whatsapp': typeof AdminWhatsappRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/packages/$slug': typeof PackagesSlugRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/push': typeof AdminPushRoute
+  '/admin/whatsapp': typeof AdminWhatsappRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/packages/$slug': typeof PackagesSlugRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/admin/marketing'
     | '/admin/packages'
     | '/admin/push'
+    | '/admin/whatsapp'
     | '/blogs/$slug'
     | '/destinations/$slug'
     | '/packages/$slug'
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/admin/marketing'
     | '/admin/packages'
     | '/admin/push'
+    | '/admin/whatsapp'
     | '/blogs/$slug'
     | '/destinations/$slug'
     | '/packages/$slug'
@@ -244,6 +255,7 @@ export interface FileRouteTypes {
     | '/admin/marketing'
     | '/admin/packages'
     | '/admin/push'
+    | '/admin/whatsapp'
     | '/blogs/$slug'
     | '/destinations/$slug'
     | '/packages/$slug'
@@ -360,6 +372,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPushRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/whatsapp': {
+      id: '/admin/whatsapp'
+      path: '/whatsapp'
+      fullPath: '/admin/whatsapp'
+      preLoaderRoute: typeof AdminWhatsappRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/blogs/': {
       id: '/blogs/'
       path: '/blogs'
@@ -413,6 +432,7 @@ interface AdminRouteChildren {
   AdminMarketingRoute: typeof AdminMarketingRoute
   AdminPackagesRoute: typeof AdminPackagesRoute
   AdminPushRoute: typeof AdminPushRoute
+  AdminWhatsappRoute: typeof AdminWhatsappRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
@@ -424,6 +444,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminMarketingRoute: AdminMarketingRoute,
   AdminPackagesRoute: AdminPackagesRoute,
   AdminPushRoute: AdminPushRoute,
+  AdminWhatsappRoute: AdminWhatsappRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 

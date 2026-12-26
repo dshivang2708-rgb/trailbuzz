@@ -8,6 +8,7 @@ import {
   Inbox,
   Mail,
   Bell,
+  MessageCircle,
   LogOut,
   ExternalLink,
   Menu,
@@ -24,6 +25,7 @@ const nav = [
   { to: "/admin/enquiries", label: "Enquiries", icon: Inbox },
   { to: "/admin/marketing", label: "Email Marketing", icon: Mail },
   { to: "/admin/push", label: "Push Notifications", icon: Bell },
+  { to: "/admin/whatsapp", label: "WhatsApp", icon: MessageCircle },
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {
