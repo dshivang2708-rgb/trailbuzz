@@ -101,7 +101,9 @@ function message(c: { email: string; name: string | null; unsubscribe_token: str
     to: [c.email],
     subject: fill(subject),
     text: `${fill(body)}\n\nUnsubscribe: ${link}`,
-    html: `<div style="font-family:Arial,sans-serif;line-height:1.6;white-space:pre-wrap">${escape(fill(body))}</div><p style="font-size:12px;color:#666"><a href="${link}">Unsubscribe</a></p>`,
+    // One small logo and plain text: heavy layouts look more like promotions.
+    html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#222"><div style="white-space:pre-wrap">${escape(fill(body))}</div><p style="margin:24px 0 0"><img src="${site}/logo.png" width="56" height="56" alt="TrailBuzz" style="display:block;border:0"></p><p style="font-size:12px;color:#777;margin-top:16px"><a href="${link}" style="color:#777">Unsubscribe</a></p></div>`,
+    ...(process.env.EMAIL_REPLY_TO ? { reply_to: process.env.EMAIL_REPLY_TO } : {}),
     headers: { "List-Unsubscribe": `<${link}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
   };
 }
