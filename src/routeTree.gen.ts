@@ -18,6 +18,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminBlogsRouteImport } from './routes/admin.blogs'
 import { Route as AdminDestinationsRouteImport } from './routes/admin.destinations'
 import { Route as AdminEnquiriesRouteImport } from './routes/admin.enquiries'
+import { Route as AdminGroupsRouteImport } from './routes/admin.groups'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminMarketingRouteImport } from './routes/admin.marketing'
 import { Route as AdminPackagesRouteImport } from './routes/admin.packages'
@@ -73,6 +74,11 @@ const AdminDestinationsRoute = AdminDestinationsRouteImport.update({
 const AdminEnquiriesRoute = AdminEnquiriesRouteImport.update({
   id: '/enquiries',
   path: '/enquiries',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGroupsRoute = AdminGroupsRouteImport.update({
+  id: '/groups',
+  path: '/groups',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
   '/admin/enquiries': typeof AdminEnquiriesRoute
+  '/admin/groups': typeof AdminGroupsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByTo {
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
   '/admin/enquiries': typeof AdminEnquiriesRoute
+  '/admin/groups': typeof AdminGroupsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   '/admin/blogs': typeof AdminBlogsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
   '/admin/enquiries': typeof AdminEnquiriesRoute
+  '/admin/groups': typeof AdminGroupsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
     | '/admin/blogs'
     | '/admin/destinations'
     | '/admin/enquiries'
+    | '/admin/groups'
     | '/admin/login'
     | '/admin/marketing'
     | '/admin/packages'
@@ -229,6 +239,7 @@ export interface FileRouteTypes {
     | '/admin/blogs'
     | '/admin/destinations'
     | '/admin/enquiries'
+    | '/admin/groups'
     | '/admin/login'
     | '/admin/marketing'
     | '/admin/packages'
@@ -251,6 +262,7 @@ export interface FileRouteTypes {
     | '/admin/blogs'
     | '/admin/destinations'
     | '/admin/enquiries'
+    | '/admin/groups'
     | '/admin/login'
     | '/admin/marketing'
     | '/admin/packages'
@@ -344,6 +356,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEnquiriesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/groups': {
+      id: '/admin/groups'
+      path: '/groups'
+      fullPath: '/admin/groups'
+      preLoaderRoute: typeof AdminGroupsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/login'
@@ -428,6 +447,7 @@ interface AdminRouteChildren {
   AdminBlogsRoute: typeof AdminBlogsRoute
   AdminDestinationsRoute: typeof AdminDestinationsRoute
   AdminEnquiriesRoute: typeof AdminEnquiriesRoute
+  AdminGroupsRoute: typeof AdminGroupsRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminMarketingRoute: typeof AdminMarketingRoute
   AdminPackagesRoute: typeof AdminPackagesRoute
@@ -440,6 +460,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminBlogsRoute: AdminBlogsRoute,
   AdminDestinationsRoute: AdminDestinationsRoute,
   AdminEnquiriesRoute: AdminEnquiriesRoute,
+  AdminGroupsRoute: AdminGroupsRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminMarketingRoute: AdminMarketingRoute,
   AdminPackagesRoute: AdminPackagesRoute,

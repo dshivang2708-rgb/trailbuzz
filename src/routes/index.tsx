@@ -13,6 +13,7 @@ import {
   featuredPackagesQuery,
   blogsQuery,
 } from "@/lib/public-data";
+import { GroupJourneys } from "@/components/GroupJourneys";
 import { PackageCard } from "@/components/PackageCard";
 import { DestinationCard } from "@/components/DestinationCard";
 import { BlogCard } from "@/components/BlogCard";
@@ -117,6 +118,8 @@ function Home() {
           )}
         </div>
       </Section>
+
+      <GroupJourneys />
 
       {/* POPULAR PACKAGES */}
       <Section muted>
