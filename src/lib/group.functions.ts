@@ -24,6 +24,18 @@ export const publicGroupJourneys = createServerFn({ method: "GET" }).handler(asy
   ) as any[];
 });
 
+export const publicGroupJourney = createServerFn({ method: "GET" })
+  .validator((d: unknown) => z.object({ id: z.string() }).parse(d))
+  .handler(async ({ data }) => {
+    if (!z.string().uuid().safeParse(data.id).success) return null;
+    const sb = await db();
+    if (!(await showSection(sb))) return null;
+    return unwrap(
+      await sb.from("group_journeys").select("*").eq("id", data.id).eq("published", true)
+        .gte("start_date", todayIndia()).maybeSingle(),
+    ) as any;
+  });
+
 const token = z.string();
 const text = (max: number) => z.string().trim().max(max);
 const journey = z

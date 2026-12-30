@@ -28,6 +28,7 @@ import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
+import { Route as GroupJourneysIdRouteImport } from './routes/group-journeys.$id'
 import { Route as PackagesIndexRouteImport } from './routes/packages.index'
 import { Route as PackagesSlugRouteImport } from './routes/packages.$slug'
 
@@ -126,6 +127,11 @@ const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
   path: '/destinations/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GroupJourneysIdRoute = GroupJourneysIdRouteImport.update({
+  id: '/group-journeys/$id',
+  path: '/group-journeys/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PackagesIndexRoute = PackagesIndexRouteImport.update({
   id: '/packages/',
   path: '/packages/',
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/group-journeys/$id': typeof GroupJourneysIdRoute
   '/packages/$slug': typeof PackagesSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/blogs/': typeof BlogsIndexRoute
@@ -176,6 +183,7 @@ export interface FileRoutesByTo {
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/group-journeys/$id': typeof GroupJourneysIdRoute
   '/packages/$slug': typeof PackagesSlugRoute
   '/admin': typeof AdminIndexRoute
   '/blogs': typeof BlogsIndexRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/admin/whatsapp': typeof AdminWhatsappRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
+  '/group-journeys/$id': typeof GroupJourneysIdRoute
   '/packages/$slug': typeof PackagesSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/blogs/': typeof BlogsIndexRoute
@@ -225,6 +234,7 @@ export interface FileRouteTypes {
     | '/admin/whatsapp'
     | '/blogs/$slug'
     | '/destinations/$slug'
+    | '/group-journeys/$id'
     | '/packages/$slug'
     | '/admin/'
     | '/blogs/'
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
     | '/admin/whatsapp'
     | '/blogs/$slug'
     | '/destinations/$slug'
+    | '/group-journeys/$id'
     | '/packages/$slug'
     | '/admin'
     | '/blogs'
@@ -270,6 +281,7 @@ export interface FileRouteTypes {
     | '/admin/whatsapp'
     | '/blogs/$slug'
     | '/destinations/$slug'
+    | '/group-journeys/$id'
     | '/packages/$slug'
     | '/admin/'
     | '/blogs/'
@@ -285,6 +297,7 @@ export interface RootRouteChildren {
   UnsubscribeRoute: typeof UnsubscribeRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
+  GroupJourneysIdRoute: typeof GroupJourneysIdRoute
   PackagesSlugRoute: typeof PackagesSlugRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
@@ -426,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DestinationsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/group-journeys/$id': {
+      id: '/group-journeys/$id'
+      path: '/group-journeys/$id'
+      fullPath: '/group-journeys/$id'
+      preLoaderRoute: typeof GroupJourneysIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/packages/': {
       id: '/packages/'
       path: '/packages'
@@ -479,6 +499,7 @@ const rootRouteChildren: RootRouteChildren = {
   UnsubscribeRoute: UnsubscribeRoute,
   BlogsSlugRoute: BlogsSlugRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
+  GroupJourneysIdRoute: GroupJourneysIdRoute,
   PackagesSlugRoute: PackagesSlugRoute,
   BlogsIndexRoute: BlogsIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,

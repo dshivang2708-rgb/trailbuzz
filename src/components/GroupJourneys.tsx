@@ -1,63 +1,82 @@
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays, Bus, MapPin } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Calendar, Users, Bus } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import { publicGroupJourneys } from "@/lib/group.functions";
 import { useEnquiry } from "@/components/EnquiryContext";
+import { formatINR } from "@/lib/format";
 
-const day = (d: string) =>
+export const day = (d: string) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString("en-IN", {
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
   });
-const lines = (s: string) => s.split("\n").map((l) => l.trim()).filter(Boolean);
+export const lines = (s: string) => s.split("\n").map((l) => l.trim()).filter(Boolean);
 
+export const FALLBACK = "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80";
+
+// Same heading and card styles as "Our Signature Journeys" and PackageCard.
 export function GroupJourneys() {
   const { open } = useEnquiry();
   const { data } = useQuery({ queryKey: ["group-journeys"], queryFn: () => publicGroupJourneys() });
   if (!data?.length) return null;
 
   return (
-    <section className="px-6 py-20">
-      <div className="mx-auto max-w-7xl">
-        <p className="text-sm font-semibold tracking-widest text-teal">TRAVEL TOGETHER</p>
-        <h2 className="mt-3 font-serif text-3xl md:text-4xl">
-          Upcoming Group <span className="heading-accent">Departures</span>
-        </h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {data.map((j) => {
+    <section className="py-16 md:py-20">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mb-10">
+          <p className="text-sm font-semibold tracking-widest text-teal">TRAVEL TOGETHER</p>
+          <h2 className="mt-2 font-serif text-3xl md:text-4xl">
+            Upcoming Group <span className="heading-accent">Departures</span>
+          </h2>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {data.map((j, i) => {
             const left = j.total_seats - j.booked_seats;
             const nights = (Date.parse(j.end_date) - Date.parse(j.start_date)) / 864e5;
-            const stops = lines(j.stops);
             return (
-              <article key={j.id} className="flex flex-col overflow-hidden rounded-3xl border bg-card">
-                {j.image_url && <img src={j.image_url} alt={j.destination} loading="lazy" className="h-44 w-full object-cover" />}
-                <div className="flex flex-1 flex-col gap-3 p-5">
-                  <h3 className="font-serif text-xl font-bold">{j.title}</h3>
-                  <p className="flex items-center gap-2 text-sm"><MapPin size={16} />{j.departure_city} → {j.destination}</p>
-                  <p className="flex items-center gap-2 text-sm"><CalendarDays size={16} />{day(j.start_date)} – {day(j.end_date)} · {nights + 1}D/{nights}N</p>
-                  <p className="flex items-center gap-2 text-sm"><Bus size={16} />{j.vehicle}</p>
-                  <div>
-                    <p className="text-sm font-semibold">{left > 0 ? `${left} of ${j.total_seats} seats available` : "Sold out"}</p>
-                    <div className="mt-1 h-2 rounded bg-muted">
-                      <div className="h-2 rounded bg-primary" style={{ width: `${(j.booked_seats / j.total_seats) * 100}%` }} />
+              <Reveal key={j.id} delay={i * 60}>
+                <div className="card-hover flex h-full flex-col overflow-hidden rounded-3xl bg-card">
+                  <Link to="/group-journeys/$id" params={{ id: j.id }} className="relative block h-[220px] overflow-hidden">
+                    <img src={j.image_url || FALLBACK} alt={j.title} loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-110" />
+                    <span className={`absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold text-white ${left > 0 ? "bg-teal" : "bg-accent"}`}>
+                      {left > 0 ? `${left} seats left` : "Sold out"}
+                    </span>
+                    <span className="absolute right-4 top-4 rounded-full bg-charcoal/70 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+                      {day(j.start_date)}
+                    </span>
+                  </Link>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-serif text-lg leading-snug text-foreground">
+                      <Link to="/group-journeys/$id" params={{ id: j.id }}>{j.title}</Link>
+                    </h3>
+                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                      <span className="flex items-center gap-1"><Calendar size={14} /> {nights + 1}D/{nights}N</span>
+                      <span className="flex items-center gap-1"><Users size={14} /> {left} of {j.total_seats} available</span>
+                      <span className="flex items-center gap-1"><Bus size={14} /> {j.vehicle} from {j.departure_city}</span>
+                    </div>
+                    <div className="mt-4">
+                      <span className="text-xs text-muted-foreground">Starting from</span>
+                      <div className="flex items-end gap-2">
+                        <span className="text-xl font-bold text-primary">
+                          {j.price ? formatINR(j.price) : "On request"}
+                        </span>
+                        {j.price > 0 && <span className="mb-0.5 text-xs text-muted-foreground">/person</span>}
+                      </div>
+                    </div>
+                    <div className="mt-auto flex gap-2 pt-7">
+                      <Link to="/group-journeys/$id" params={{ id: j.id }}
+                        className="flex-1 rounded-full border-2 border-teal py-2 text-center text-sm font-semibold text-teal transition-colors hover:bg-teal hover:text-white">
+                        View Details
+                      </Link>
+                      <button className="btn-primary flex-1 text-sm"
+                        onClick={() => open({ source: "group-journey", packageName: `${j.title} (${day(j.start_date)})` })}>
+                        {left > 0 ? "Reserve Seat" : "Waitlist"}
+                      </button>
                     </div>
                   </div>
-                  <details className="text-sm">
-                    <summary className="cursor-pointer font-semibold">Stops and details</summary>
-                    {j.pickup_point && <p className="mt-2">Pickup: {j.pickup_point}</p>}
-                    {stops.length > 0 && <ol className="mt-2 list-decimal pl-5">{stops.map((s, i) => <li key={i}>{s}</li>)}</ol>}
-                    {j.inclusions && <p className="mt-2 whitespace-pre-line"><strong>Includes:</strong> {j.inclusions}</p>}
-                    {j.notes && <p className="mt-2 whitespace-pre-line">{j.notes}</p>}
-                  </details>
-                  <div className="mt-auto flex items-center justify-between gap-3 pt-2">
-                    <span className="font-serif text-xl font-bold text-primary">
-                      {j.price ? `₹${j.price.toLocaleString("en-IN")}` : "On request"}
-                      {j.price > 0 && <small className="text-xs font-normal"> / person</small>}
-                    </span>
-                    <button className="btn-primary text-sm" onClick={() => open({ source: "group-journey", packageName: `${j.title} (${day(j.start_date)})` })}>
-                      {left > 0 ? "Reserve seat" : "Join waitlist"}
-                    </button>
-                  </div>
                 </div>
-              </article>
+              </Reveal>
             );
           })}
         </div>
