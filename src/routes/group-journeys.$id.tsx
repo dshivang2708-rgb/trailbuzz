@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Check, X } from "lucide-react";
+import { Check, X, ChevronDown } from "lucide-react";
 import { publicGroupJourney } from "@/lib/group.functions";
 import { day, lines, FALLBACK } from "@/components/GroupJourneys";
 import { useEnquiry } from "@/components/EnquiryContext";
@@ -18,6 +19,7 @@ const pill = "rounded-full bg-muted px-3 py-1 text-xs";
 function GroupDetail() {
   const { id } = Route.useParams();
   const { open } = useEnquiry();
+  const [openDay, setOpenDay] = useState<number | null>(0);
   const { data: j, isLoading } = useQuery({
     queryKey: ["group-journeys", id],
     queryFn: () => publicGroupJourney({ data: { id } }),
@@ -35,6 +37,7 @@ function GroupDetail() {
   const left = j.total_seats - j.booked_seats;
   const nights = (Date.parse(j.end_date) - Date.parse(j.start_date)) / 864e5;
   const stops = lines(j.stops);
+  const itinerary = (j.itinerary ?? []) as { day: number; title: string; description: string }[];
   const inclusions = lines(j.inclusions);
   const exclusions = lines(j.exclusions ?? "");
 
@@ -59,7 +62,30 @@ function GroupDetail() {
               {j.pickup_point && ` Pickup: ${j.pickup_point}.`}
             </p>
 
-            {stops.length > 0 && (
+            {itinerary.length > 0 && (
+              <div className="mt-10">
+                <h2 className="font-serif text-2xl">Day-by-Day <span className="heading-accent">Journey</span></h2>
+                <div className="mt-4 space-y-3">
+                  {itinerary.map((d, i) => (
+                    <div key={i} className="overflow-hidden rounded-2xl border border-border">
+                      <button onClick={() => setOpenDay(openDay === i ? null : i)} aria-expanded={openDay === i}
+                        className="flex w-full items-center justify-between gap-3 bg-card px-5 py-4 text-left">
+                        <span className="flex items-center gap-3">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{d.day}</span>
+                          <span className="font-semibold">{d.title}</span>
+                        </span>
+                        <ChevronDown size={18} className={`transition-transform ${openDay === i ? "rotate-180" : ""}`} />
+                      </button>
+                      {openDay === i && d.description && (
+                        <div className="whitespace-pre-line bg-sand/40 px-5 py-4 text-sm text-muted-foreground">{d.description}</div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {itinerary.length === 0 && stops.length > 0 && (
               <div className="mt-10">
                 <h2 className="font-serif text-2xl">Route and <span className="heading-accent">Stops</span></h2>
                 <ol className="mt-4 space-y-3">
