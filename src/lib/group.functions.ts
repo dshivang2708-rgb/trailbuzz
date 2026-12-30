@@ -52,6 +52,7 @@ const journey = z
     booked_seats: z.number().int().min(0),
     price: z.number().int().min(0),
     stops: text(2000),
+    description: text(2000),
     itinerary: z.array(z.object({ day: z.number().int().min(1), title: text(160).min(1), description: text(2000) })).max(40),
     inclusions: text(2000),
     exclusions: text(2000),

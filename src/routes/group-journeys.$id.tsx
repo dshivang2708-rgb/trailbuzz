@@ -62,6 +62,10 @@ function GroupDetail() {
               {j.pickup_point && ` Pickup: ${j.pickup_point}.`}
             </p>
 
+            {j.description && (
+              <p className="mt-4 whitespace-pre-line leading-relaxed text-muted-foreground">{j.description}</p>
+            )}
+
             {itinerary.length > 0 && (
               <div className="mt-10">
                 <h2 className="font-serif text-2xl">Day-by-Day <span className="heading-accent">Journey</span></h2>
