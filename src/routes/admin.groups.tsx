@@ -20,7 +20,7 @@ const inputs = [
   ["total_seats", "Total seats", "number"], ["booked_seats", "Seats booked", "number"],
   ["price", "Price per person (₹)", "number"], ["image_url", "Image link (https)", "url"],
 ] as const;
-const areas = [["stops", "Stops, one per line"], ["inclusions", "What is included"], ["notes", "Other details"]] as const;
+const areas = [["stops", "Stops, one per line"], ["inclusions", "Inclusions, one per line"], ["exclusions", "Exclusions, one per line"], ["notes", "Other details"]] as const;
 const optional = ["pickup_point", "image_url"];
 
 function Groups() {

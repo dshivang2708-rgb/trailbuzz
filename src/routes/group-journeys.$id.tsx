@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Check } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { publicGroupJourney } from "@/lib/group.functions";
 import { day, lines, FALLBACK } from "@/components/GroupJourneys";
 import { useEnquiry } from "@/components/EnquiryContext";
@@ -36,6 +36,7 @@ function GroupDetail() {
   const nights = (Date.parse(j.end_date) - Date.parse(j.start_date)) / 864e5;
   const stops = lines(j.stops);
   const inclusions = lines(j.inclusions);
+  const exclusions = lines(j.exclusions ?? "");
 
   return (
     <div className="pt-20">
@@ -78,6 +79,16 @@ function GroupDetail() {
                 <ul className="mt-3 space-y-2 text-sm">
                   {inclusions.map((it, i) => (
                     <li key={i} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-teal" />{it}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {exclusions.length > 0 && (
+              <div className="mt-6 rounded-2xl bg-card p-5 shadow-sm">
+                <h3 className="font-serif text-lg">Exclusions</h3>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {exclusions.map((it, i) => (
+                    <li key={i} className="flex gap-2"><X size={16} className="mt-0.5 shrink-0 text-accent" />{it}</li>
                   ))}
                 </ul>
               </div>

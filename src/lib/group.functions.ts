@@ -53,6 +53,7 @@ const journey = z
     price: z.number().int().min(0),
     stops: text(2000),
     inclusions: text(2000),
+    exclusions: text(2000),
     notes: text(2000),
     image_url: text(500).regex(/^(|https:\/\/.+)$/, "Image link must start with https://"),
     published: z.boolean(),
