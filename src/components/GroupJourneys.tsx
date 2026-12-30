@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Calendar, Users, Bus } from "lucide-react";
+import { Calendar, Clock, Users, Bus } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { publicGroupJourneys } from "@/lib/group.functions";
 import { useEnquiry } from "@/components/EnquiryContext";
@@ -42,16 +42,16 @@ export function GroupJourneys() {
                     <span className={`absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold text-white ${left > 0 ? "bg-teal" : "bg-accent"}`}>
                       {left > 0 ? `${left} seats left` : "Sold out"}
                     </span>
-                    <span className="absolute right-4 top-4 rounded-full bg-charcoal/70 px-3 py-1 text-xs font-medium text-white backdrop-blur">
-                      {day(j.start_date)}
-                    </span>
                   </Link>
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="font-serif text-lg leading-snug text-foreground">
                       <Link to="/group-journeys/$id" params={{ id: j.id }}>{j.title}</Link>
                     </h3>
-                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                      <span className="flex items-center gap-1"><Calendar size={14} /> {nights + 1}D/{nights}N</span>
+                    <p className="mt-3 flex items-center gap-1 text-sm font-semibold text-teal">
+                      <Calendar size={14} className="shrink-0" /> {day(j.start_date)} – {day(j.end_date)}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                      <span className="flex items-center gap-1"><Clock size={14} /> {nights + 1}D/{nights}N</span>
                       <span className="flex items-center gap-1"><Users size={14} /> {left} of {j.total_seats} available</span>
                       <span className="flex items-center gap-1"><Bus size={14} /> {j.vehicle} from {j.departure_city}</span>
                     </div>
