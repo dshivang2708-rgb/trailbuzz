@@ -23,7 +23,9 @@ import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminMarketingRouteImport } from './routes/admin.marketing'
 import { Route as AdminPackagesRouteImport } from './routes/admin.packages'
 import { Route as AdminPushRouteImport } from './routes/admin.push'
+import { Route as AdminSocialRouteImport } from './routes/admin.social'
 import { Route as AdminWhatsappRouteImport } from './routes/admin.whatsapp'
+import { Route as ApiWhatsappWebhookRouteImport } from './routes/api.whatsapp-webhook'
 import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
@@ -102,10 +104,20 @@ const AdminPushRoute = AdminPushRouteImport.update({
   path: '/push',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminSocialRoute = AdminSocialRouteImport.update({
+  id: '/social',
+  path: '/social',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminWhatsappRoute = AdminWhatsappRouteImport.update({
   id: '/whatsapp',
   path: '/whatsapp',
   getParentRoute: () => AdminRoute,
+} as any)
+const ApiWhatsappWebhookRoute = ApiWhatsappWebhookRouteImport.update({
+  id: '/api/whatsapp-webhook',
+  path: '/api/whatsapp-webhook',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogsIndexRoute = BlogsIndexRouteImport.update({
   id: '/blogs/',
@@ -157,7 +169,9 @@ export interface FileRoutesByFullPath {
   '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/push': typeof AdminPushRoute
+  '/admin/social': typeof AdminSocialRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
+  '/api/whatsapp-webhook': typeof ApiWhatsappWebhookRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/group-journeys/$id': typeof GroupJourneysIdRoute
@@ -180,7 +194,9 @@ export interface FileRoutesByTo {
   '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/push': typeof AdminPushRoute
+  '/admin/social': typeof AdminSocialRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
+  '/api/whatsapp-webhook': typeof ApiWhatsappWebhookRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/group-journeys/$id': typeof GroupJourneysIdRoute
@@ -205,7 +221,9 @@ export interface FileRoutesById {
   '/admin/marketing': typeof AdminMarketingRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/push': typeof AdminPushRoute
+  '/admin/social': typeof AdminSocialRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
+  '/api/whatsapp-webhook': typeof ApiWhatsappWebhookRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/group-journeys/$id': typeof GroupJourneysIdRoute
@@ -231,7 +249,9 @@ export interface FileRouteTypes {
     | '/admin/marketing'
     | '/admin/packages'
     | '/admin/push'
+    | '/admin/social'
     | '/admin/whatsapp'
+    | '/api/whatsapp-webhook'
     | '/blogs/$slug'
     | '/destinations/$slug'
     | '/group-journeys/$id'
@@ -254,7 +274,9 @@ export interface FileRouteTypes {
     | '/admin/marketing'
     | '/admin/packages'
     | '/admin/push'
+    | '/admin/social'
     | '/admin/whatsapp'
+    | '/api/whatsapp-webhook'
     | '/blogs/$slug'
     | '/destinations/$slug'
     | '/group-journeys/$id'
@@ -278,7 +300,9 @@ export interface FileRouteTypes {
     | '/admin/marketing'
     | '/admin/packages'
     | '/admin/push'
+    | '/admin/social'
     | '/admin/whatsapp'
+    | '/api/whatsapp-webhook'
     | '/blogs/$slug'
     | '/destinations/$slug'
     | '/group-journeys/$id'
@@ -295,6 +319,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
+  ApiWhatsappWebhookRoute: typeof ApiWhatsappWebhookRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
   DestinationsSlugRoute: typeof DestinationsSlugRoute
   GroupJourneysIdRoute: typeof GroupJourneysIdRoute
@@ -404,12 +429,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPushRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/social': {
+      id: '/admin/social'
+      path: '/social'
+      fullPath: '/admin/social'
+      preLoaderRoute: typeof AdminSocialRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/whatsapp': {
       id: '/admin/whatsapp'
       path: '/whatsapp'
       fullPath: '/admin/whatsapp'
       preLoaderRoute: typeof AdminWhatsappRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/api/whatsapp-webhook': {
+      id: '/api/whatsapp-webhook'
+      path: '/api/whatsapp-webhook'
+      fullPath: '/api/whatsapp-webhook'
+      preLoaderRoute: typeof ApiWhatsappWebhookRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/blogs/': {
       id: '/blogs/'
@@ -472,6 +511,7 @@ interface AdminRouteChildren {
   AdminMarketingRoute: typeof AdminMarketingRoute
   AdminPackagesRoute: typeof AdminPackagesRoute
   AdminPushRoute: typeof AdminPushRoute
+  AdminSocialRoute: typeof AdminSocialRoute
   AdminWhatsappRoute: typeof AdminWhatsappRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -485,6 +525,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminMarketingRoute: AdminMarketingRoute,
   AdminPackagesRoute: AdminPackagesRoute,
   AdminPushRoute: AdminPushRoute,
+  AdminSocialRoute: AdminSocialRoute,
   AdminWhatsappRoute: AdminWhatsappRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
@@ -497,6 +538,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
   UnsubscribeRoute: UnsubscribeRoute,
+  ApiWhatsappWebhookRoute: ApiWhatsappWebhookRoute,
   BlogsSlugRoute: BlogsSlugRoute,
   DestinationsSlugRoute: DestinationsSlugRoute,
   GroupJourneysIdRoute: GroupJourneysIdRoute,
